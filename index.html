@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="UNICOPIADO • Demonstração de atendimento com dados fictícios.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#000000">
+  <title>UNICOPIADO • Atendimentos</title>
+  <link rel="icon" href="assets/marca.svg">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="painel.css">
+  <script type="module" src="painel.js"></script>
+  <link rel="stylesheet" href="modulos.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#inicio" aria-label="UNICOPIADO · Início"><img src="assets/marca.svg" alt=""><span>UNICOPIADO</span></a>
+    <span class="separator"></span>
+    <nav aria-label="Menu principal"></nav>
+    <button class="storage" aria-label="Armazenamento" title="Armazenamento" data-info="Armazenamento">
+      <svg class="icon" aria-hidden="true"><use href="assets/icones.svg#i-hdd"/></svg>
+    </button>
+    <span class="separator"></span>
+    <button class="profile" aria-label="Supervisor Local" aria-expanded="false" data-info="Supervisor Local">
+      <span class="avatar">SU</span>
+      <span class="name"><b>Supervisor Local</b>Supervisor Local</span>
+      <svg aria-hidden="true" class="icon"><use href="assets/icones.svg#i-angle-down"/></svg>
+    </button>
+  </header>
+  <main id="inicio">
+    <section class="toolbar surface" aria-label="Filtros do painel">
+      <div id="view" class="segment" role="group" aria-label="Visualização"></div>
+      <button class="select" id="queue" aria-haspopup="listbox" aria-expanded="false">
+        <small>Fila</small><span>Todas</span>
+      </button>
+      <button class="select" id="period" aria-haspopup="listbox" aria-expanded="false">
+        <small>Período</small><span>Hoje</span>
+      </button>
+      <div class="range" hidden>
+        <label>De<input type="date" id="from"></label>
+        <label>Até<input type="date" id="to"></label>
+      </div>
+      <button class="refresh">
+        <svg class="icon" aria-hidden="true"><use href="assets/icones.svg#i-sync"/></svg>
+        Atualizar
+      </button>
+    </section>
+    <div class="dashboard">
+      <section class="stats surface" aria-label="Indicadores"></section>
+      <section class="bars surface" aria-label="Distribuição dos contatos">
+        <div class="chart-tools">
+          <div class="segment" id="time" role="group" aria-label="Intervalo do gráfico"></div>
+          <div class="key" aria-label="Séries do gráfico"></div>
+        </div>
+        <div class="plot" id="histogram"></div>
+      </section>
+      <section class="queues surface" aria-label="Distribuição dos atendimentos">
+        <div class="segment" role="group" id="byQueue" aria-label="Fila ou canal"></div>
+        <div class="plot" id="firstPie"></div>
+      </section>
+      <section class="grid surface" aria-label="Detalhamento">
+        <div class="table-wrap" tabindex="0">
+          <table><colgroup></colgroup><thead></thead><tbody></tbody></table>
+          <div class="empty" hidden>Sem dados</div>
+        </div>
+      </section>
+      <section class="outcomes surface" aria-label="Distribuição por filtro">
+        <div class="segment" role="group" id="byOutcome" aria-label="Critério de distribuição"></div>
+        <div class="plot" id="secondPie"></div>
+      </section>
+    </div>
+  </main>
+  <main id="modulo" hidden></main>
+  <dialog id="janela"></dialog>
+  <div class="popup" hidden></div>
+  <div class="tip" role="tooltip" hidden></div>
+  <div class="status" role="status"></div>
+</body>
+</html>
